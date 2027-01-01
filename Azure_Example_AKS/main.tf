@@ -10,6 +10,13 @@ terraform {
 # Configure the Microsoft Azure Provider
 provider "azurerm" {
   features {}
+  $env:ARM_SUBSCRIPTION_ID="0e5fec32-89a2-425a-b702-8b482d043cdc"
+
+$env:ARM_TENANT_ID="e4c02d3e-79be-46fb-9241-294f4f473f43"
+
+$env:ARM_CLIENT_ID="6113b570-cd1c-44e8-bff4-ccaac5d3f00f"
+
+$env:ARM_CLIENT_SECRET="105c4fce-3e49-419c-9301-3d5358f04bb1"
 }
 
 resource "azurerm_resource_group" "aks_rg" {
