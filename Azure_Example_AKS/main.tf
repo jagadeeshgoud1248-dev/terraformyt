@@ -2,33 +2,21 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "=3.9.0"
+      version = "= 5.16.0"
     }
   }
 }
 
-# Configure the Microsoft Azure Provider
 provider "azurerm" {
   features {}
-  $env:ARM_SUBSCRIPTION_ID="0e5fec32-89a2-425a-b702-8b482d043cdc"
-
-$env:ARM_TENANT_ID="e4c02d3e-79be-46fb-9241-294f4f473f43"
-
-$env:ARM_CLIENT_ID="6113b570-cd1c-44e8-bff4-ccaac5d3f00f"
-
-$env:ARM_CLIENT_SECRET="105c4fce-3e49-419c-9301-3d5358f04bb1"
-}
-
-resource "azurerm_resource_group" "aks_rg" {
-  name     = var.resource_group_name
-  location = var.location
 }
 
 resource "azurerm_container_registry" "aks_acr" {
-  name                = "myownacr2023"
+  name                = "jagadeeshaksacr2027"
   resource_group_name = azurerm_resource_group.aks_rg.name
   location            = azurerm_resource_group.aks_rg.location
   sku                 = "Basic"
+
 }
 
 #Create AKS cluster
@@ -95,7 +83,7 @@ resource "azurerm_key_vault" "aks_kv" {
 
   access_policy {
     tenant_id = data.azurerm_client_config.current.tenant_id
-    object_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxx"
+    object_id = data.azurerm_client_config.current.object_id
     certificate_permissions = [
       "Get",
       "List",
